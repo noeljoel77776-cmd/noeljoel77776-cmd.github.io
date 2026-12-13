@@ -17,6 +17,18 @@ const PROJECTS = [
       result: "In load tests, one 4-worker server handled 4,000 live app connections at 336 requests/second with a p95 of 76 ms, about 8× the capacity of the original polling design."
     },
     downloads: [] },
+  { name: "M&M Group Travels", repo: null, cats: ["web"], tech: ["WordPress", "PHP", "REST API", "Stripe", "JavaScript"],
+    featured: true, img: "mandm-home.jpg", img2: "mandm-builder.jpg", frame: "browser", live: "https://mandmgrouptravels.com",
+    tagline: "Small-group trips, day tours and safaris across Jamaica and Tanzania.",
+    desc: "A complete tour-operator website with fixed-departure group trips, bookable day tours and safaris, and a trip designer where travellers build their own holiday and see the price update live.",
+    points: ["Custom booking engine with live seat availability", "Design-your-trip builder with live pricing", "Stripe deposits, reminders and booking management"],
+    caseStudy: {
+      problem: "A travel company running trips in Jamaica and Tanzania needed more than a brochure site: customers should be able to see real availability, book a seat on a departure or a day tour, and plan a custom trip without endless emails.",
+      approach: "A custom WordPress theme plus my own booking engine plugin. Tours, regions, bookings and enquiries are custom content types, and a REST API handles availability, quotes, bookings and cancellations, with a schedule board for staff in wp-admin.",
+      hard: ["No overbooking: each booking takes a database lock, so two people can never buy the last seat at the same time.", "Trip builder: prices are calculated on the server from hotel tier, rooms, nights, region, meals, transfers by drive time, guides and day tours, with group discounts, a deposit and full payment due within 30 days of travel.", "Payments: Stripe Checkout through the REST API with signed webhooks, unpaid holds that expire, and automatic reminder emails for abandoned checkouts and balances.", "SEO built in: page titles, descriptions, social cards, structured data for tours and FAQs, and a clean sitemap."],
+      result: "Live at mandmgrouptravels.com with group trips, day tours and safaris in two countries, a shareable trip-designer link, and email confirmations when staff confirm a booking."
+    },
+    downloads: [], privateCode: true },
   { name: "Changia", repo: "changia", cats: ["web"], tech: ["FastAPI", "Next.js 16", "PostgreSQL", "Docker"],
     featured: true, img: "changia-home.jpg", img2: "changia-org.jpg", frame: "browser", live: "https://changia-web.onrender.com",
     liveNote: "Free server: first load can take ~50 s",
