@@ -4,12 +4,6 @@ const dl = (repo, file) => `${GH}${repo}/releases/download/v1.0/${file}`;
 // cats: mac | windows | web | ext | design
 // frame: "mac" (app window) or "browser" (web page), shown around the screenshot
 const PROJECTS = [
-  { name: "Lazaro Terminal", repo: "lazaro-terminal", cats: ["mac"], tech: ["Swift", "Metal", "WebSockets"],
-    featured: true, img: "lazaro-terminal.jpg", frame: "mac",
-    tagline: "A trading terminal like TradingView, built natively for the Mac.",
-    desc: "Charting app with GPU-rendered charts drawn in Metal, live data from Deriv, Binance, Yahoo and OANDA, and drawing tools, Fibonacci, position planning, a screener, replay and backtesting.",
-    points: ["Charts drawn on the GPU with Metal, so thousands of candles stay smooth", "Four data providers behind one interface", "A self-test that runs over 100 UI checks"],
-    downloads: [["Download for Mac", dl("lazaro-terminal", "LazaroTerminal.dmg")]] },
   { name: "KAZI", repo: "kazi", cats: ["web"], tech: ["FastAPI", "PostgreSQL", "Next.js", "Flutter", "WebSockets"],
     featured: true, img: "kazi-home.jpg", img2: "kazi-admin.jpg", frame: "browser",
     tagline: "On-demand labour marketplace for Tanzania.",
@@ -66,10 +60,6 @@ const PROJECTS = [
   { name: "APK Runner for Windows", repo: "apk-runner-windows", cats: ["windows"], tech: ["Go", "Android emulator", "scrcpy"],
     desc: "Runs Android apps on Windows, each in its own window, like a normal desktop program.",
     downloads: [["Windows (.exe)", dl("apk-runner-windows", "APKRunner.exe")]] },
-  { name: "Twiga Wallet", repo: "twiga-wallet", cats: ["web"], tech: ["FastAPI", "Flutter"],
-    desc: "Mobile wallet with payroll, a demo investment section and a tamper-evident, hash-chained ledger.", downloads: [] },
-  { name: "Twiga Token", repo: "twiga-token", cats: ["web"], tech: ["Solidity", "BNB Chain"],
-    desc: "ERC-20 token that supports wildlife conservation in Tanzania, deployed live on BNB Chain.", downloads: [] },
   { name: "WordPress MCP", repo: "wordpress-mcp", cats: ["web"], tech: ["Node.js", "MCP", "WordPress"],
     desc: "MCP server that gives AI agents 28 WordPress tools. I used it to build a tour-booking site with Stripe payments.", downloads: [] },
   { name: "Sauti Tech Studio", repo: "sauti-tech-studio", cats: ["web"], tech: ["Python", "AI", "Video"],
