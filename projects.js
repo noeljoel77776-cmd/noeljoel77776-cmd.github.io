@@ -11,7 +11,8 @@ const PROJECTS = [
     points: ["Live updates over WebSockets and phone push notifications", "Bidding, hire requests, live chat, SOS and payouts", "Load-tested at 4,000 live apps on one server"],
     downloads: [] },
   { name: "Changia", repo: "changia", cats: ["web"], tech: ["FastAPI", "Next.js 16", "PostgreSQL", "Docker"],
-    featured: true, img: "changia-home.jpg", img2: "changia-org.jpg", frame: "browser",
+    featured: true, img: "changia-home.jpg", img2: "changia-org.jpg", frame: "browser", live: "https://changia-web.onrender.com",
+    liveNote: "Free server: first load can take ~50 s",
     tagline: "Collect donations by M-Pesa, without the paperwork.",
     desc: "Fundraising platform for NGOs, churches, mosques and schools in Tanzania. Each organisation gets its own verified donation page, campaign builder and dashboard.",
     points: ["Organisation verification with document review", "Campaign page builder, plans and subscriptions", "Donation analytics and a full audit log"],
@@ -89,6 +90,7 @@ const actions = p => {
   const out = p.downloads.map(([l, u]) => `<a class="btn small primary" href="${u}">↓ ${esc(l)}</a>`);
   if (p.live) out.push(`<a class="btn small primary" href="${p.live}" target="_blank" rel="noopener">Live site ↗</a>`);
   if (p.repo) out.push(`<a class="btn small ghost" href="${GH}${p.repo}" target="_blank" rel="noopener">Code ↗</a>`);
+  if (p.liveNote) out.push(`<span class="note">${esc(p.liveNote)}</span>`);
   if (p.privateCode) out.push(`<span class="note">Client project · code private</span>`);
   return out.join("");
 };
@@ -142,3 +144,50 @@ lb.addEventListener("click", () => lb.close());
 // Reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// ---------- v3 motion ----------
+// Rotating words in the hero
+const words = ["Mac apps", "web platforms", "Python backends", "Windows tools", "things people use"];
+const rot = document.getElementById("rotator");
+if (rot && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let w = 0, i = words[0].length, deleting = true;
+  setTimeout(function tick() {
+    const word = words[w];
+    i += deleting ? -1 : 1;
+    rot.textContent = word.slice(0, i);
+    let delay = deleting ? 45 : 85;
+    if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
+    else if (!deleting && i === words[w].length) { deleting = true; delay = 1800; }
+    if (!deleting && i === 0) rot.textContent = "";
+    setTimeout(tick, delay);
+  }, 2200);
+}
+// Count-up numbers
+document.querySelectorAll("[data-count]").forEach(el => {
+  const end = parseInt(el.textContent, 10), suffix = el.dataset.suffix || "";
+  const o = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return; o.disconnect();
+    const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / 1200); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + suffix; if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  o.observe(el);
+});
+// Scroll progress + nav style
+const bar = document.getElementById("progress"), nav = document.querySelector(".nav");
+const onScroll = () => {
+  const h = document.documentElement; bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
+  nav.classList.toggle("top", h.scrollTop < 40);
+};
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+// Spotlight + tilt
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest(".card, .service, .skill-card");
+  if (c) { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px"); }
+});
+document.querySelectorAll(".feature-media").forEach(m => {
+  const f = m.querySelector(".frame");
+  m.addEventListener("pointermove", e => { const r = m.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    f.style.setProperty("--ry", x * 8 + "deg"); f.style.setProperty("--rx", -y * 8 + "deg"); });
+  m.addEventListener("pointerleave", () => { f.style.setProperty("--ry", "0deg"); f.style.setProperty("--rx", "0deg"); });
+});
