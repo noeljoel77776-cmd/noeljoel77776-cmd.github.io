@@ -91,7 +91,7 @@ const PROJECTS = [
     desc: "Runs Android apps on Windows, each in its own window, like a normal desktop program.",
     downloads: [["Windows (.exe)", dl("apk-runner-windows", "APKRunner.exe")]] },
   { name: "WordPress MCP", repo: "wordpress-mcp", cats: ["web"], tech: ["Node.js", "MCP", "WordPress"],
-    desc: "MCP server that gives AI agents 28 WordPress tools. I used it to build a tour-booking site with Stripe payments.", downloads: [] },
+    desc: "MCP server that gives AI agents 28 WordPress tools. I used it to build M&M Group Travels, a live tour-booking site with Stripe payments.", downloads: [] },
   { name: "Sauti Tech Studio", repo: "sauti-tech-studio", cats: ["web"], tech: ["Python", "AI", "Video"],
     desc: "Autopilot for Swahili tech content: it turns trending topics into carousels and narrated videos for Instagram and TikTok.", downloads: [] },
   { name: "WatchTogether", repo: "watch-together", cats: ["ext"], tech: ["Chrome MV3", "WebRTC"],
