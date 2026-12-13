@@ -113,7 +113,7 @@ document.getElementById("featured").innerHTML = PROJECTS.filter(p => p.featured)
 const grid = document.getElementById("grid");
 grid.innerHTML = PROJECTS.map(p => `
   <article class="card reveal" data-cats="${p.cats.join(" ")}">
-    ${p.img ? `<div class="thumb"><img src="img/${p.img}" alt="${esc(p.name)} screenshot" loading="lazy" data-zoom></div>` : `<div class="thumb empty"><span>${esc(p.name.split(" ").map(w => w[0]).join("").slice(0, 2))}</span></div>`}
+    ${p.img ? `<div class="thumb"><img src="img/${p.img}" alt="${esc(p.name)} screenshot" loading="lazy" data-zoom></div>` : ""}
     <div class="card-body">
       <div class="card-top"><h3>${esc(p.name)}</h3>${p.downloads.length ? `<span class="badge">Installer</span>` : p.live ? `<span class="badge live">Live</span>` : ""}</div>
       <p>${esc(p.desc)}</p>
