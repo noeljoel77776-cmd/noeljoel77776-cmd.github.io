@@ -196,7 +196,7 @@ document.querySelectorAll(".feature-media").forEach(m => {
 // ---------- v4 ----------
 document.getElementById("theme").addEventListener("click", () => {
   const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = t; localStorage.setItem("theme", t);
+  document.documentElement.dataset.theme = t; localStorage.setItem("theme2", t);
 });
 const menu = document.getElementById("menu");
 menu.addEventListener("click", () => { const o = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", o); menu.textContent = o ? "✕" : "☰"; });
