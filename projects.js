@@ -1,46 +1,71 @@
 const GH = "https://github.com/noeljoel77776-cmd/";
 const dl = (repo, file) => `${GH}${repo}/releases/download/v1.0/${file}`;
 
-// cat: mac | windows | web | ext | design
+// cats: mac | windows | web | ext | design
+// frame: "mac" (app window) or "browser" (web page), shown around the screenshot
 const PROJECTS = [
+  { name: "Lazaro Terminal", repo: "lazaro-terminal", cats: ["mac"], tech: ["Swift", "Metal", "WebSockets"],
+    featured: true, img: "lazaro-terminal.jpg", frame: "mac",
+    tagline: "A trading terminal like TradingView, built natively for the Mac.",
+    desc: "Charting app with GPU-rendered charts drawn in Metal, live data from Deriv, Binance, Yahoo and OANDA, and drawing tools, Fibonacci, position planning, a screener, replay and backtesting.",
+    points: ["Charts drawn on the GPU with Metal, so thousands of candles stay smooth", "Four data providers behind one interface", "A self-test that runs over 100 UI checks"],
+    downloads: [["Download for Mac", dl("lazaro-terminal", "LazaroTerminal.dmg")]] },
+  { name: "KAZI", repo: "kazi", cats: ["web"], tech: ["FastAPI", "PostgreSQL", "Next.js", "Flutter", "WebSockets"],
+    featured: true, img: "kazi-home.jpg", img2: "kazi-admin.jpg", frame: "browser",
+    tagline: "On-demand labour marketplace for Tanzania.",
+    desc: "Customers hire ID-verified cleaners, plumbers and electricians with a fair price up front. One FastAPI backend serves the website, the Flutter mobile app and a full admin console.",
+    points: ["Live updates over WebSockets and phone push notifications", "Bidding, hire requests, live chat, SOS and payouts", "Load-tested at 4,000 live apps on one server"],
+    downloads: [] },
+  { name: "Changia", repo: "changia", cats: ["web"], tech: ["FastAPI", "Next.js 16", "PostgreSQL", "Docker"],
+    featured: true, img: "changia-home.jpg", img2: "changia-org.jpg", frame: "browser",
+    tagline: "Collect donations by M-Pesa, without the paperwork.",
+    desc: "Fundraising platform for NGOs, churches, mosques and schools in Tanzania. Each organisation gets its own verified donation page, campaign builder and dashboard.",
+    points: ["Organisation verification with document review", "Campaign page builder, plans and subscriptions", "Donation analytics and a full audit log"],
+    downloads: [] },
+  { name: "Ataande Enterprise Portal", repo: null, cats: ["web"], tech: ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
+    featured: true, img: "ataande-login.jpg", frame: "browser", live: "https://ataande-web.vercel.app",
+    tagline: "Payroll, HR and project management for a remote company.",
+    desc: "Company portal I built for Ataande & Advisors. Staff and departments each see their own tools, including payroll, payment requests, tech-support tickets, timesheets, a practice quiz and a document-review workspace.",
+    points: ["Role- and department-based access for 5 roles", "Secure cookie sessions with token rotation and idle timeout", "Email notifications for every status change"],
+    downloads: [], privateCode: true },
+  { name: "BigSend", repo: "bigsend", cats: ["mac", "windows"], tech: ["Go", "Swift", "croc"],
+    featured: true, img: "bigsend.jpg", frame: "mac",
+    tagline: "Send huge files from computer to computer.",
+    desc: "Drop in a 70 GB folder, share a code, and it goes straight to your friend's computer, encrypted. If the internet drops, the transfer carries on where it stopped.",
+    points: ["One app for Mac and Windows", "End-to-end encrypted, with no size limit", "Resumes transfers after a dropped connection"],
+    downloads: [["Mac", dl("bigsend", "BigSend-Mac.zip")], ["Windows", dl("bigsend", "BigSend-Windows.zip")]] },
+  { name: "Agent Map", repo: "agent-map", cats: ["mac"], tech: ["Swift", "SwiftUI"],
+    featured: true, img: "agent-map.jpg", frame: "mac",
+    tagline: "See every AI agent on your Mac as a live map.",
+    desc: "Finds every AI agent, MCP server and background service on the Mac, draws them as a live node map, and lets you switch each one on or off safely.",
+    points: ["Detects Claude, Codex, VS Code, Gemini and more", "Live running and idle status for each process", "Backs up config files before every change"],
+    downloads: [["Download for Mac", dl("agent-map", "AgentMap-Mac.zip")]] },
+
+  { name: "Mouse Studio", repo: "mouse-studio", cats: ["mac"], tech: ["Swift", "IOKit HID"], img: "mouse-studio.jpg", frame: "mac",
+    desc: "Visual button remapper for multi-button mice. Press a button and it lights up on screen; click it and give it any action.",
+    downloads: [["Mac", dl("mouse-studio", "MouseStudio-Mac.zip")]] },
+  { name: "AudioSplit", repo: "audiosplit", cats: ["mac", "ext"], tech: ["Swift", "Chrome MV3"], img: "audiosplit.jpg", frame: "mac",
+    desc: "Send each Chrome tab's audio to a different speaker or headset, using a Swift audio engine paired with a Chrome extension.",
+    downloads: [["Mac", dl("audiosplit", "AudioSplit.dmg")]] },
+  { name: "AutoClicker", repo: "autoclicker", cats: ["mac"], tech: ["Swift", "AppKit"], img: "autoclicker.jpg", frame: "mac",
+    desc: "Native macOS auto clicker with global hotkeys. It records and replays clicks, drags, scrolling and keyboard shortcuts.",
+    downloads: [["Mac", dl("autoclicker", "AutoClicker.dmg")]] },
   { name: "MacPollar", repo: "macpollar", cats: ["mac"], tech: ["Swift", "SwiftUI", "AppKit"],
     desc: "Menu-bar app that combines fan control, your public IP and an animated runner icon. The notch shows what's playing, with controls.",
     downloads: [["Mac", dl("macpollar", "MacPollar-Mac.zip")]] },
-  { name: "BigSend", repo: "bigsend", cats: ["mac", "windows"], tech: ["Go", "croc"],
-    desc: "Send very large files between Mac and Windows with a simple app. Transfers are encrypted and resume after a dropped connection.",
-    downloads: [["Mac", dl("bigsend", "BigSend-Mac.zip")], ["Windows", dl("bigsend", "BigSend-Windows.zip")]] },
-  { name: "Lazaro Terminal", repo: "lazaro-terminal", cats: ["mac"], tech: ["Swift", "Metal"],
-    desc: "Charting app like TradingView, with GPU-rendered charts and live data from Deriv, Binance, Yahoo and OANDA.",
-    downloads: [["Mac", dl("lazaro-terminal", "LazaroTerminal.dmg")]] },
   { name: "Lazaro Gaming Bridge", repo: "lazaro-gaming-bridge", cats: ["mac"], tech: ["Swift", "Wine", "GPTK"],
-    desc: "Runs Windows games on Apple Silicon Macs. It's a SwiftUI launcher over a Wine + D3DMetal runtime, with a command-line tool too.",
+    desc: "Runs Windows games on Apple Silicon Macs through a SwiftUI launcher over a Wine + D3DMetal runtime.",
     downloads: [["Mac", dl("lazaro-gaming-bridge", "LazaroGamingBridge-0.3.0.dmg")]] },
   { name: "Geo Kill Switch", repo: "geo-kill-switch-macos", cats: ["mac"], tech: ["Swift", "Network"],
-    desc: "Compliance menu-bar app that cuts internet access when your connection leaves the allowed country. It has alerts, a dashboard and a per-app block list.",
+    desc: "Compliance menu-bar app that cuts internet access when your connection leaves the allowed country.",
     downloads: [["Mac (.dmg)", dl("geo-kill-switch-macos", "GeoComplianceKillSwitch-2.0.0.dmg")], ["Mac (.pkg)", dl("geo-kill-switch-macos", "GeoComplianceKillSwitch-Installer-2.0.0.pkg")]] },
   { name: "Geo Kill Switch for Windows", repo: "geo-kill-switch-windows", cats: ["windows"], tech: ["C#", "WPF"],
     desc: "The Windows edition of Geo Kill Switch, with a dashboard, alerts, program selection and a crash reporter.", downloads: [] },
-  { name: "AutoClicker", repo: "autoclicker", cats: ["mac"], tech: ["Swift", "AppKit"],
-    desc: "Native macOS auto clicker with global hotkeys and recorded keyboard shortcuts, built on a low-level event tap.",
-    downloads: [["Mac", dl("autoclicker", "AutoClicker.dmg")]] },
-  { name: "AudioSplit", repo: "audiosplit", cats: ["mac", "ext"], tech: ["Swift", "Chrome MV3"],
-    desc: "Send each Chrome tab's audio to a different speaker or headset. It pairs a Swift audio engine with a Chrome extension.",
-    downloads: [["Mac", dl("audiosplit", "AudioSplit.dmg")]] },
-  { name: "Agent Map", repo: "agent-map", cats: ["mac"], tech: ["Swift", "SwiftUI"],
-    desc: "Shows a visual node map of every AI agent, MCP server and background service on a Mac, and lets you switch each one on or off.",
-    downloads: [["Mac", dl("agent-map", "AgentMap-Mac.zip")]] },
-  { name: "Mouse Studio", repo: "mouse-studio", cats: ["mac"], tech: ["Swift", "IOKit HID"],
-    desc: "Visual button remapper for multi-button mice. Click a button on the picture of the mouse and give it any action.",
-    downloads: [["Mac", dl("mouse-studio", "MouseStudio-Mac.zip")]] },
   { name: "MouseAnchor", repo: "mouse-anchor", cats: ["mac"], tech: ["Swift"],
     desc: "Pins each mouse or trackpad to its own display. Touch a device and the cursor jumps to that device's screen.", downloads: [] },
   { name: "APK Runner for Windows", repo: "apk-runner-windows", cats: ["windows"], tech: ["Go", "Android emulator", "scrcpy"],
     desc: "Runs Android apps on Windows, each in its own window, like a normal desktop program.",
-    downloads: [["Windows (.exe)", dl("apk-runner-windows", "APKRunner.exe")], ["Windows (.zip)", dl("apk-runner-windows", "APKRunner-Windows.zip")]] },
-  { name: "KAZI", repo: "kazi", cats: ["web"], tech: ["FastAPI", "PostgreSQL", "Next.js", "Flutter"],
-    desc: "On-demand labour marketplace for Tanzania that connects customers with verified workers. One API serves the web app, the mobile app and the admin panels.", downloads: [] },
-  { name: "Changia", repo: "changia", cats: ["web"], tech: ["FastAPI", "Next.js 16", "Docker"],
-    desc: "Fundraising platform with organisation verification, a campaign page builder, donations, subscriptions, analytics and audit logs.", downloads: [] },
+    downloads: [["Windows (.exe)", dl("apk-runner-windows", "APKRunner.exe")]] },
   { name: "Twiga Wallet", repo: "twiga-wallet", cats: ["web"], tech: ["FastAPI", "Flutter"],
     desc: "Mobile wallet with payroll, a demo investment section and a tamper-evident, hash-chained ledger.", downloads: [] },
   { name: "Twiga Token", repo: "twiga-token", cats: ["web"], tech: ["Solidity", "BNB Chain"],
@@ -62,23 +87,50 @@ const PROJECTS = [
     desc: "Generated architectural plans and 3D models: a 4-bedroom family house and a 20-room rental block.", downloads: [] },
 ];
 
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const frameHTML = (p, file, cls = "") => {
+  if (!file) return "";
+  const bar = p.frame === "browser"
+    ? `<div class="bar"><i></i><i></i><i></i><span>${esc(p.live ? p.live.replace(/^https?:\/\//, "") : p.name)}</span></div>`
+    : "";
+  return `<figure class="frame ${p.frame} ${cls}">${bar}<img src="img/${file}" alt="${esc(p.name)} screenshot" loading="lazy" data-zoom></figure>`;
+};
+const actions = p => {
+  const out = p.downloads.map(([l, u]) => `<a class="btn small primary" href="${u}">↓ ${esc(l)}</a>`);
+  if (p.live) out.push(`<a class="btn small primary" href="${p.live}" target="_blank" rel="noopener">Live site ↗</a>`);
+  if (p.repo) out.push(`<a class="btn small ghost" href="${GH}${p.repo}" target="_blank" rel="noopener">Code ↗</a>`);
+  if (p.privateCode) out.push(`<span class="note">Client project · code private</span>`);
+  return out.join("");
+};
+
+// Featured case studies
+document.getElementById("featured").innerHTML = PROJECTS.filter(p => p.featured).map((p, i) => `
+  <article class="feature reveal ${i % 2 ? "flip" : ""}">
+    <div class="feature-media">${frameHTML(p, p.img)}${p.img2 ? frameHTML(p, p.img2, "second") : ""}</div>
+    <div class="feature-text">
+      <p class="kicker">${String(i + 1).padStart(2, "0")} · ${p.cats.includes("web") ? "Web platform" : "Desktop app"}</p>
+      <h3>${esc(p.name)}</h3>
+      <p class="tagline">${esc(p.tagline)}</p>
+      <p>${esc(p.desc)}</p>
+      <ul class="points">${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="tags">${p.tech.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="card-actions">${actions(p)}</div>
+    </div>
+  </article>`).join("");
+
+// All projects grid
 const grid = document.getElementById("grid");
-const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+grid.innerHTML = PROJECTS.map(p => `
+  <article class="card reveal" data-cats="${p.cats.join(" ")}">
+    ${p.img ? `<div class="thumb"><img src="img/${p.img}" alt="${esc(p.name)} screenshot" loading="lazy" data-zoom></div>` : `<div class="thumb empty"><span>${esc(p.name.split(" ").map(w => w[0]).join("").slice(0, 2))}</span></div>`}
+    <div class="card-body">
+      <div class="card-top"><h3>${esc(p.name)}</h3>${p.downloads.length ? `<span class="badge">Installer</span>` : p.live ? `<span class="badge live">Live</span>` : ""}</div>
+      <p>${esc(p.desc)}</p>
+      <div class="tags">${p.tech.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="card-actions">${actions(p)}</div>
+    </div>
+  </article>`).join("");
 
-function card(p) {
-  const tags = p.tech.map(t => `<span class="tag">${esc(t)}</span>`).join("");
-  const dls = p.downloads.map(([label, url]) =>
-    `<a class="btn small primary" href="${url}">↓ ${esc(label)}</a>`).join("");
-  const badge = p.downloads.length ? `<span class="badge">Installer</span>` : "";
-  return `<article class="card" data-cats="${p.cats.join(" ")}">
-    <div class="card-top"><h3>${esc(p.name)}</h3>${badge}</div>
-    <p>${esc(p.desc)}</p>
-    <div class="tags">${tags}</div>
-    <div class="card-actions">${dls}<a class="btn small ghost" href="${GH}${p.repo}" target="_blank" rel="noopener">Code ↗</a></div>
-  </article>`;
-}
-
-grid.innerHTML = PROJECTS.map(card).join("");
 document.getElementById("stat-projects").textContent = PROJECTS.length;
 document.getElementById("stat-downloads").textContent = PROJECTS.filter(p => p.downloads.length).length;
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -86,7 +138,17 @@ document.getElementById("year").textContent = new Date().getFullYear();
 document.querySelectorAll(".chip").forEach(chip => chip.addEventListener("click", () => {
   document.querySelectorAll(".chip").forEach(c => c.classList.toggle("active", c === chip));
   const f = chip.dataset.filter;
-  grid.querySelectorAll(".card").forEach(el => {
-    el.hidden = f !== "all" && !el.dataset.cats.split(" ").includes(f);
-  });
+  grid.querySelectorAll(".card").forEach(el => { el.hidden = f !== "all" && !el.dataset.cats.split(" ").includes(f); });
 }));
+
+// Lightbox
+const lb = document.getElementById("lightbox");
+document.addEventListener("click", e => {
+  const img = e.target.closest("[data-zoom]");
+  if (img) { lb.querySelector("img").src = img.src; lb.querySelector("img").alt = img.alt; lb.showModal(); }
+});
+lb.addEventListener("click", () => lb.close());
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));

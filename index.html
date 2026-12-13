@@ -17,7 +17,8 @@
 <header class="nav">
   <a class="brand" href="#top"><span class="mark">NJ</span> Noel Joel Miagie</a>
   <nav>
-    <a href="#projects">Projects</a>
+    <a href="#work">Work</a>
+    <a href="#projects">All projects</a>
     <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
     <a href="#contact" class="nav-cta">Contact</a>
@@ -26,25 +27,47 @@
 
 <main id="top">
   <section class="hero">
+    <div class="hero-grid">
     <div class="hero-text">
       <p class="eyebrow">Developer &amp; Designer · Dar es Salaam, Tanzania</p>
-      <h1>I build software people<br>can <span class="hl">download and use.</span></h1>
+      <h1>I build software people can <span class="hl">download and use.</span></h1>
       <p class="lead">Native Mac apps, Python backends, web platforms and design tools. I design them, build them and ship them, from the first sketch to the installer.</p>
       <div class="hero-actions">
-        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn primary" href="#work">See my work</a>
         <a class="btn ghost" href="https://github.com/noeljoel77776-cmd" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
+    <div class="hero-visual" aria-hidden="true">
+      <figure class="frame mac v1"><img src="img/lazaro-terminal.jpg" alt=""></figure>
+      <figure class="frame browser v2"><div class="bar"><i></i><i></i><i></i><span>kazi admin</span></div><img src="img/kazi-admin.jpg" alt=""></figure>
+      <figure class="frame mac v3"><img src="img/bigsend.jpg" alt=""></figure>
+    </div>
+    </div>
     <div class="stats">
-      <div><strong id="stat-projects">23</strong><span>public projects</span></div>
+      <div><strong id="stat-projects">23</strong><span>projects</span></div>
       <div><strong id="stat-downloads">11</strong><span>apps with installers</span></div>
       <div><strong>Mac · Windows · Web</strong><span>platforms shipped</span></div>
     </div>
   </section>
 
+  <div class="marquee" aria-label="Technologies I use"><div class="track">
+    <span>Swift</span><span>SwiftUI</span><span>Metal</span><span>Python</span><span>FastAPI</span><span>Odoo</span><span>PostgreSQL</span><span>Next.js</span><span>React Native</span><span>Flutter</span><span>Go</span><span>Node.js</span><span>NestJS</span><span>Supabase</span><span>Docker</span><span>Rust</span><span>Solidity</span><span>Photoshop</span><span>Illustrator</span>
+    <span>Swift</span><span>SwiftUI</span><span>Metal</span><span>Python</span><span>FastAPI</span><span>Odoo</span><span>PostgreSQL</span><span>Next.js</span><span>React Native</span><span>Flutter</span><span>Go</span><span>Node.js</span><span>NestJS</span><span>Supabase</span><span>Docker</span><span>Rust</span><span>Solidity</span><span>Photoshop</span><span>Illustrator</span>
+  </div></div>
+
+  <section id="work" class="section">
+    <div class="section-head">
+      <p class="eyebrow">Selected work</p>
+      <h2>Featured projects</h2>
+      <p>A closer look at the apps and platforms I'm proudest of. Click any screenshot to enlarge it.</p>
+    </div>
+    <div id="featured"></div>
+  </section>
+
   <section id="projects" class="section">
     <div class="section-head">
-      <h2>Projects</h2>
+      <p class="eyebrow">Everything</p>
+      <h2>All projects</h2>
       <p>Everything here is real code on GitHub. Apps with a download button have a ready installer.</p>
     </div>
     <div class="filters" role="tablist" aria-label="Filter projects">
@@ -58,7 +81,7 @@
     <div id="grid" class="grid"></div>
   </section>
 
-  <section id="about" class="section about">
+  <section id="about" class="section about reveal">
     <div>
       <h2>About me</h2>
       <p>I move between design and development on the same project. On the design side I work with visual hierarchy, typography, colour and layout for branding, thumbnails, workbooks and video. On the development side I build with Python, Odoo, FastAPI, JavaScript, Swift and PHP, backed by MySQL, PostgreSQL and MongoDB.</p>
@@ -149,6 +172,7 @@
   </section>
 </main>
 
+<dialog id="lightbox"><img alt=""></dialog>
 <footer>© <span id="year">2026</span> Noel Joel Miagie · Built by hand, hosted on GitHub Pages</footer>
 <script src="projects.js"></script>
 </body>
