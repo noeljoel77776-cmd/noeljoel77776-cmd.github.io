@@ -10,6 +10,12 @@ const PROJECTS = [
     tagline: "On-demand labour marketplace for Tanzania.",
     desc: "Customers hire ID-verified cleaners, plumbers and electricians with a fair price up front. One FastAPI backend serves the website, the Flutter mobile app and a full admin console.",
     points: ["Live updates over WebSockets and phone push notifications", "Bidding, hire requests, live chat, SOS and payouts", "Load-tested at 4,000 live apps on one server"],
+    caseStudy: {
+      problem: "In Dar es Salaam, finding a trusted cleaner, plumber or electrician usually means asking around, with no fixed price and no way to know who is coming. I wanted hiring help to feel as simple and safe as ordering a ride.",
+      approach: "One FastAPI + PostgreSQL backend serves three apps: a Next.js website, a Flutter mobile app and a staff console. Every customer and worker is ID-checked by staff before they can hire or work, and staff can never hire or work in their own name.",
+      hard: ["Real-time without polling: events are published with Postgres NOTIFY inside the same transaction, so a WebSocket message only goes out once the data is really saved.", "Dispatch: instant jobs only go to workers whose app checked in during the last 60 seconds; if nobody is listening, the job moves straight to bidding.", "Phone push runs as a background worker that claims queued messages with SKIP LOCKED, so several servers never send the same alert twice.", "Safety: workers must be within 300 m of the job to mark arrival, and an SOS button alerts every staff member at once."],
+      result: "In load tests, one 4-worker server handled 4,000 live app connections at 336 requests/second with a p95 of 76 ms, about 8× the capacity of the original polling design."
+    },
     downloads: [] },
   { name: "Changia", repo: "changia", cats: ["web"], tech: ["FastAPI", "Next.js 16", "PostgreSQL", "Docker"],
     featured: true, img: "changia-home.jpg", img2: "changia-org.jpg", frame: "browser", live: "https://changia-web.onrender.com",
@@ -17,12 +23,24 @@ const PROJECTS = [
     tagline: "Collect donations by M-Pesa, without the paperwork.",
     desc: "Fundraising platform for NGOs, churches, mosques and schools in Tanzania. Each organisation gets its own verified donation page, campaign builder and dashboard.",
     points: ["Organisation verification with document review", "Campaign page builder, plans and subscriptions", "Donation analytics and a full audit log"],
+    caseStudy: {
+      problem: "Small NGOs, churches, mosques and schools in Tanzania collect donations through M-Pesa, but tracking who gave what, and proving where it went, is mostly done on paper.",
+      approach: "Each organisation gets its own verified donation page and dashboard. A FastAPI backend handles organisations, campaigns, donations, plans and verification; a Next.js 16 frontend renders each organisation's public page.",
+      hard: ["Trust: organisations upload registration documents, staff review them, and only verified organisations get the verified badge. Documents are stored privately and never served publicly.", "Security by default: OWASP security headers on every response, rate limiting, and the server refuses to start in production with a default signing key.", "Money safety: simulated payments exist for testing, but are switched off automatically in production, where only a payment provider's signed callback can mark money as received."],
+      result: "Running live with demo organisations and campaigns. Visitors can browse verified organisations, see each campaign's progress, and walk through the donation flow."
+    },
     downloads: [] },
   { name: "Ataande Enterprise Portal", repo: null, cats: ["web"], tech: ["Next.js", "NestJS", "Prisma", "PostgreSQL"],
     featured: true, img: "ataande-login.jpg", frame: "browser", live: "https://ataande-web.vercel.app",
     tagline: "Payroll, HR and project management for a remote company.",
     desc: "Company portal I built for Ataande & Advisors. Staff and departments each see their own tools, including payroll, payment requests, tech-support tickets, timesheets, a practice quiz and a document-review workspace.",
     points: ["Role- and department-based access for 5 roles", "Secure cookie sessions with token rotation and idle timeout", "Email notifications for every status change"],
+    caseStudy: {
+      problem: "A remote company with sales, design, video, development and document-review teams needed one place for payroll requests, timesheets, support tickets and training, with each team seeing only its own tools.",
+      approach: "A TypeScript monorepo: Next.js 14 web app, NestJS 10 API with Prisma and PostgreSQL, and a shared package of Zod schemas so the web and API always agree on data shapes.",
+      hard: ["Access control by role (system admin, admin, HR, tech support, employee) and by department, enforced in the API, not just hidden in the UI.", "Secure sessions: HTTP-only cookies, refresh-token rotation with reuse detection, and an automatic logout after 30 minutes idle with a warning at 28.", "Password reset with single-use, expiring, hashed tokens, and an email for every status change on tickets, payments and timesheets."],
+      result: "Deployed live on Vercel. The portal covers payment requests, tech-support tickets, daily sign-outs, a document-review workspace and a practice quiz."
+    },
     downloads: [], privateCode: true },
   { name: "BigSend", repo: "bigsend", cats: ["mac", "windows"], tech: ["Go", "Swift", "croc"],
     tagline: "Send huge files from computer to computer.",
@@ -106,6 +124,15 @@ document.getElementById("featured").innerHTML = PROJECTS.filter(p => p.featured)
       <ul class="points">${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <div class="tags">${p.tech.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
       <div class="card-actions">${actions(p)}</div>
+      ${p.caseStudy ? `<details class="case">
+        <summary>Read the case study</summary>
+        <div class="case-body">
+          <h4>The problem</h4><p>${esc(p.caseStudy.problem)}</p>
+          <h4>What I built</h4><p>${esc(p.caseStudy.approach)}</p>
+          <h4>The hard parts</h4><ul>${p.caseStudy.hard.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+          <h4>Result</h4><p>${esc(p.caseStudy.result)}</p>
+        </div>
+      </details>` : ""}
     </div>
   </article>`).join("");
 
