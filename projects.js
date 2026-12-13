@@ -5,7 +5,8 @@ const dl = (repo, file) => `${GH}${repo}/releases/download/v1.0/${file}`;
 // frame: "mac" (app window) or "browser" (web page), shown around the screenshot
 const PROJECTS = [
   { name: "KAZI", repo: "kazi", cats: ["web"], tech: ["FastAPI", "PostgreSQL", "Next.js", "Flutter", "WebSockets"],
-    featured: true, img: "kazi-home.jpg", img2: "kazi-admin.jpg", frame: "browser",
+    featured: true, img: "kazi-home.jpg", img2: "kazi-admin.jpg", frame: "browser", live: "https://kazi-web-fv2k.onrender.com",
+    liveNote: "Free server: first load can take ~50 s",
     tagline: "On-demand labour marketplace for Tanzania.",
     desc: "Customers hire ID-verified cleaners, plumbers and electricians with a fair price up front. One FastAPI backend serves the website, the Flutter mobile app and a full admin console.",
     points: ["Live updates over WebSockets and phone push notifications", "Bidding, hire requests, live chat, SOS and payouts", "Load-tested at 4,000 live apps on one server"],
@@ -191,3 +192,15 @@ document.querySelectorAll(".feature-media").forEach(m => {
     f.style.setProperty("--ry", x * 8 + "deg"); f.style.setProperty("--rx", -y * 8 + "deg"); });
   m.addEventListener("pointerleave", () => { f.style.setProperty("--ry", "0deg"); f.style.setProperty("--rx", "0deg"); });
 });
+
+// ---------- v4 ----------
+document.getElementById("theme").addEventListener("click", () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t; localStorage.setItem("theme", t);
+});
+const menu = document.getElementById("menu");
+menu.addEventListener("click", () => { const o = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", o); menu.textContent = o ? "✕" : "☰"; });
+nav.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => { nav.classList.remove("open"); menu.textContent = "☰"; }));
+// Wake the free demo servers so the live demos open faster
+["https://changia-api-v20o.onrender.com/docs", "https://kazi-api-hqor.onrender.com/docs"]
+  .forEach(u => fetch(u, { mode: "no-cors" }).catch(() => {}));
